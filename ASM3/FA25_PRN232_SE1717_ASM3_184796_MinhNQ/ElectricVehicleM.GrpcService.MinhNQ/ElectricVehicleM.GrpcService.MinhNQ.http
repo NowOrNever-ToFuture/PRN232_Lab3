@@ -1,0 +1,6 @@
+@ElectricVehicleM.GrpcService.MinhNQ_HostAddress = http://localhost:5020
+
+GET {{ElectricVehicleM.GrpcService.MinhNQ_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,14 @@
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\bin\Debug\net8.0\ElectricVehicleManagement.Repositories.MinhNQ.deps.json
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\bin\Debug\net8.0\ElectricVehicleManagement.Repositories.MinhNQ.runtimeconfig.json
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\bin\Debug\net8.0\ElectricVehicleManagement.Repositories.MinhNQ.dll
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\bin\Debug\net8.0\ElectricVehicleManagement.Repositories.MinhNQ.pdb
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\obj\Debug\net8.0\ElectricVehicleManagement.Repositories.MinhNQ.csproj.AssemblyReference.cache
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\obj\Debug\net8.0\ElectricVehicleManagement.Repositories.MinhNQ.GeneratedMSBuildEditorConfig.editorconfig
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\obj\Debug\net8.0\ElectricVehicleManagement.Repositories.MinhNQ.AssemblyInfoInputs.cache
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\obj\Debug\net8.0\ElectricVehicleManagement.Repositories.MinhNQ.AssemblyInfo.cs
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\obj\Debug\net8.0\ElectricVehicleManagement.Repositories.MinhNQ.csproj.CoreCompileInputs.cache
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\obj\Debug\net8.0\ElectricVehicleManagement.Repositories.MinhNQ.dll
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\obj\Debug\net8.0\refint\ElectricVehicleManagement.Repositories.MinhNQ.dll
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\obj\Debug\net8.0\ElectricVehicleManagement.Repositories.MinhNQ.pdb
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\obj\Debug\net8.0\ElectricVehicleManagement.Repositories.MinhNQ.genruntimeconfig.cache
+D:\Workspace\StudyAtSchool\PRN232\ASM2\FA25_PRN232_SE1717_ASM2_SE184796_MinhNQ\ElectricVehicleManagement.Repositories.MinhNQ\obj\Debug\net8.0\ref\ElectricVehicleManagement.Repositories.MinhNQ.dll

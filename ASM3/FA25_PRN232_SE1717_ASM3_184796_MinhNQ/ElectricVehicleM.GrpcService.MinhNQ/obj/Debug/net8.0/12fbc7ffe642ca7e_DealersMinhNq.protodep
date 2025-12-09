@@ -1,0 +1,4 @@
+obj\Debug\net8.0\Protos/DealersMinhNq.cs \
+obj\Debug\net8.0\Protos/DealersMinhNqGrpc.cs: C:/Users/quang/.nuget/packages/grpc.tools/2.57.0/build/native/include/google/protobuf/timestamp.proto\
+ C:/Users/quang/.nuget/packages/grpc.tools/2.57.0/build/native/include/google/protobuf/wrappers.proto\
+ Protos/DealersMinhNq.proto

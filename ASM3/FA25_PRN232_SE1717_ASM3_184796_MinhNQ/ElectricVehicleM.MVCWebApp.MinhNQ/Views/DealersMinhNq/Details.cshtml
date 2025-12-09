@@ -1,0 +1,135 @@
+@model ElectricVehicleM.GrpcService.MinhNQ.Protos.DealerMinhNq
+
+@{
+    ViewData["Title"] = "Dealer Details";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+
+    <hr />
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">@Model.DealerName</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">Dealer ID:</dt>
+                        <dd class="col-sm-8">@Model.DealerMinhNqid</dd>
+
+                        <dt class="col-sm-4">Dealer Name:</dt>
+                        <dd class="col-sm-8">@Model.DealerName</dd>
+
+                        <dt class="col-sm-4">Location:</dt>
+                        <dd class="col-sm-8">@Model.Location</dd>
+
+                        <dt class="col-sm-4">Contact Person:</dt>
+                        <dd class="col-sm-8">@Model.ContactPerson</dd>
+
+                        <dt class="col-sm-4">Phone Number:</dt>
+                        <dd class="col-sm-8">@Model.PhoneNumber</dd>
+
+                        <dt class="col-sm-4">Status:</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.IsActive == true)
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Inactive</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">Contract Date:</dt>
+                        <dd class="col-sm-8">
+                            @(!string.IsNullOrEmpty(Model.ContractDate) ? DateTime.Parse(Model.ContractDate).ToString("yyyy-MM-dd") : "N/A")
+                        </dd>
+
+                        <dt class="col-sm-4">Sales Target:</dt>
+                        <dd class="col-sm-8">
+                            @(Model.SalesTarget.HasValue && Model.SalesTarget.Value != 0 ? ((decimal)Model.SalesTarget.Value).ToString("C") : "N/A")
+                        </dd>
+
+                        <dt class="col-sm-4">Debt Amount:</dt>
+                        <dd class="col-sm-8">
+                            @(Model.DebtAmount.HasValue && Model.DebtAmount.Value != 0 ? ((decimal)Model.DebtAmount.Value).ToString("C") : "N/A")
+                        </dd>
+
+                        <dt class="col-sm-4">Dealer Contract Date:</dt>
+                        <dd class="col-sm-8">
+                            @(!string.IsNullOrEmpty(Model.ContractDate) ? DateTime.Parse(Model.ContractDate).ToString("yyyy-MM-dd") : "Not assigned")
+                        </dd>
+
+                        <dt class="col-sm-4">Created At:</dt>
+                        <dd class="col-sm-8">
+                            @(!string.IsNullOrEmpty(Model.CreatedAt) ? DateTime.Parse(Model.CreatedAt).ToString("yyyy-MM-dd HH:mm:ss") : "N/A")
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            @if (Model.ContractMinhNq != null)
+            {
+                <hr />
+                <h5 class="text-primary">Contract Information</h5>
+                <div class="row">
+                    <div class="col-md-12">
+                        <dl class="row">
+                            <dt class="col-sm-2">Contract ID:</dt>
+                            <dd class="col-sm-10">@Model.ContractMinhNq.ContractMinhNqid</dd>
+
+                            <dt class="col-sm-2">Contract Date:</dt>
+                            <dd class="col-sm-10">
+                                @(!string.IsNullOrEmpty(Model.ContractMinhNq.ContractDate) ? DateTime.Parse(Model.ContractMinhNq.ContractDate).ToString("yyyy-MM-dd") : "N/A")
+                            </dd>
+
+                            <dt class="col-sm-2">Expiry Date:</dt>
+                            <dd class="col-sm-10">
+                                @(!string.IsNullOrEmpty(Model.ContractMinhNq.ExpiryDate) ? DateTime.Parse(Model.ContractMinhNq.ExpiryDate).ToString("yyyy-MM-dd") : "N/A")
+                            </dd>
+
+                            <dt class="col-sm-2">Is Signed:</dt>
+                            <dd class="col-sm-10">
+                                @if (Model.ContractMinhNq.IsSigned == true)
+                                {
+                                    <span class="badge bg-success">Signed</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning">Not Signed</span>
+                                }
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="card-footer">
+            <a asp-action="Edit" asp-route-id="@Model.DealerMinhNqid" class="btn btn-warning">
+                <i class="bi bi-pencil"></i> Edit
+            </a>
+            <a asp-action="Delete" asp-route-id="@Model.DealerMinhNqid" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Delete
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+</div>

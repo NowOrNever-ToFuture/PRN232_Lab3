@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+option csharp_namespace = "ElectricVehicleM.GrpcService.MinhNQ.Protos";
+
+import "google/protobuf/timestamp.proto"; // for DateTime fields
+import "google/protobuf/wrappers.proto";  // for nullable fields
+
+service DealersMinhNqGRPC {
+    //Queries
+    rpc GetAllAsync (EmptyRequest) returns (DealerMinhNqList);
+    rpc GetByIdAsync(DealerMinhNqIdRequest) returns (DealerMinhNq);
+    //Mutation
+    rpc CreateAsync(DealerMinhNq) returns (MutationRelay);
+    rpc UpdateAsync(DealerMinhNq) returns (MutationRelay);
+    rpc DeleteAsync(DealerMinhNqIdRequest) returns (MutationRelay);
+}
+
+message EmptyRequest {}
+
+message DealerMinhNqList {
+    repeated DealerMinhNq items = 1;
+}
+
+message DealerMinhNq {
+    int32 DealerMinhNqid = 1;
+    string DealerName = 2;
+    string Location = 3;
+    string ContactPerson = 4;
+    string PhoneNumber = 5;
+    string ContractDate = 6;
+    google.protobuf.BoolValue IsActive = 7;
+    google.protobuf.DoubleValue SalesTarget = 8;
+    google.protobuf.DoubleValue DebtAmount = 9;
+    string CreatedAt = 10;
+    google.protobuf.Int32Value ContractMinhNqid = 11;
+    DealerContractMinhNq ContractMinhNq = 12;
+}
+
+message DealerContractMinhNq {
+    int32 ContractMinhNqid = 1;
+    string ContractDate = 2;
+    string ExpiryDate = 3;
+    google.protobuf.BoolValue IsSigned = 4;
+}
+
+message DealerMinhNqIdRequest{
+    int32 DealerMinhNqid = 1; 
+}
+message MutationRelay{
+    int32 result = 1;
+}

@@ -1,0 +1,95 @@
+@model ElectricVehicleM.GrpcService.MinhNQ.Protos.DealerMinhNq
+
+@{
+    ViewData["Title"] = "Create Dealer";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+
+    <hr />
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-8">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label for="DealerName" class="form-label">Dealer Name</label>
+                    <input type="text" class="form-control" id="DealerName" name="DealerName" required />
+                    <span asp-validation-for="DealerName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="Location" class="form-label">Location</label>
+                    <input type="text" class="form-control" id="Location" name="Location" required />
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="ContactPerson" class="form-label">Contact Person</label>
+                    <input type="text" class="form-control" id="ContactPerson" name="ContactPerson" required />
+                    <span asp-validation-for="ContactPerson" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="PhoneNumber" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="PhoneNumber" name="PhoneNumber" required />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="ContractMinhNqid" class="form-label">Dealer Contract (Optional)</label>
+                    <select class="form-select" id="ContractMinhNqid" name="ContractMinhNqid" asp-items="ViewBag.Contracts">
+                        <option value="">-- Select Contract (Optional) --</option>
+                    </select>
+                    <span asp-validation-for="ContractMinhNqid" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="ContractDate" class="form-label">Contract Date</label>
+                    <input type="date" class="form-control" id="ContractDate" name="ContractDate" />
+                    <span asp-validation-for="ContractDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="IsActive" name="IsActive" value="true" checked />
+                    <label class="form-check-label" for="IsActive">Is Active</label>
+                </div>
+
+                <div class="mb-3">
+                    <label for="SalesTarget" class="form-label">Sales Target</label>
+                    <input type="number" step="0.01" class="form-control" id="SalesTarget" name="SalesTarget" />
+                    <span asp-validation-for="SalesTarget" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="DebtAmount" class="form-label">Debt Amount</label>
+                    <input type="number" step="0.01" class="form-control" id="DebtAmount" name="DebtAmount" />
+                    <span asp-validation-for="DebtAmount" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Create
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

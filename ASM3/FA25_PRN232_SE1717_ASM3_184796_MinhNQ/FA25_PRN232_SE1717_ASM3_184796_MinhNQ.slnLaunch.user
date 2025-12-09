@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "ElectricVehicleM.GrpcService.MinhNQ\\ElectricVehicleM.GrpcService.MinhNQ.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ElectricVehicleM.MVCWebApp.MinhNQ\\ElectricVehicleM.MVCWebApp.MinhNQ.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

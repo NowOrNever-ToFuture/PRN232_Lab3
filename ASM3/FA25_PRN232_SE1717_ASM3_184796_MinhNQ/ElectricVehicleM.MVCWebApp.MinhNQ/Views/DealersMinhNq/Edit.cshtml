@@ -1,0 +1,108 @@
+@model ElectricVehicleM.GrpcService.MinhNQ.Protos.DealerMinhNq
+
+@{
+    ViewData["Title"] = "Edit Dealer";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+
+    <hr />
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-8">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="DealerMinhNqid" />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="DealerName" class="form-label">Dealer Name</label>
+                    <input asp-for="DealerName" class="form-control" required />
+                    <span asp-validation-for="DealerName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Location" class="form-label">Location</label>
+                    <input asp-for="Location" class="form-control" required />
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ContactPerson" class="form-label">Contact Person</label>
+                    <input asp-for="ContactPerson" class="form-control" required />
+                    <span asp-validation-for="ContactPerson" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+                    <input asp-for="PhoneNumber" class="form-control" required />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="ContractMinhNqid" class="form-label">Dealer Contract (Optional)</label>
+                    <select class="form-select" id="ContractMinhNqid" name="ContractMinhNqid" asp-items="ViewBag.Contracts">
+                        <option value="">-- Select Contract (Optional) --</option>
+                    </select>
+                    <span asp-validation-for="ContractMinhNqid" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="ContractDate" class="form-label">Contract Date</label>
+                    <input type="date" class="form-control" id="ContractDate" name="ContractDate" 
+                           value="@(!string.IsNullOrEmpty(Model.ContractDate) ? DateTime.Parse(Model.ContractDate).ToString("yyyy-MM-dd") : "")" />
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="IsActive" name="IsActive" 
+                           value="true" @(Model.IsActive == true ? "checked" : "") />
+                    <label class="form-check-label" for="IsActive">Is Active</label>
+                </div>
+
+                <div class="mb-3">
+                    <label for="SalesTarget" class="form-label">Sales Target</label>
+                    <input type="number" step="0.01" class="form-control" id="SalesTarget" name="SalesTarget" 
+                           value="@Model.SalesTarget" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="DebtAmount" class="form-label">Debt Amount</label>
+                    <input type="number" step="0.01" class="form-control" id="DebtAmount" name="DebtAmount" 
+                           value="@Model.DebtAmount" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="ViewContractDate" class="form-label">Contract Date (View Only)</label>
+                    <input type="text" class="form-control" id="ViewContractDate" 
+                           value="@(!string.IsNullOrEmpty(Model.ContractDate) ? DateTime.Parse(Model.ContractDate).ToString("yyyy-MM-dd") : "Not assigned")" 
+                           readonly disabled />
+                    <small class="form-text text-muted">Contract date cannot be modified</small>
+                </div>
+
+                <input type="hidden" asp-for="CreatedAt" />
+                <input type="hidden" asp-for="ContractMinhNqid" />
+
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Save Changes
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
